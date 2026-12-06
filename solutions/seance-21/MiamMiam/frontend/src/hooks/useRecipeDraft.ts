@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import type { NewRecipe } from "../models/recipe";
+import type { NewRecipe, Recipe } from "../models/recipe";
 import {
   loadDraftForm,
   loadDraftIngredientsInput,
@@ -45,7 +45,9 @@ export const emptyForm: RecipeFormData = {
   servings: 0,
 };
 
-export const useRecipeDraft = (onAdd: (recipe: NewRecipe) => number) => {
+export const useRecipeDraft = (
+  onAdd: (recipe: NewRecipe) => Promise<Recipe>,
+) => {
   const [form, setForm] = useState<RecipeFormData>(() => loadDraftForm());
   const [ingredients, setIngredients] = useState<IngredientInput[]>(() =>
     loadDraftIngredientsInput(),
@@ -120,11 +122,9 @@ export const useRecipeDraft = (onAdd: (recipe: NewRecipe) => number) => {
       tags: [],
     };
 
-    const id = onAdd(newRecipe);
-
     cleanForm();
     setSubmitted(false);
-    navigate("/recipes/" + id);
+    onAdd(newRecipe).then((r) => navigate("/recipes/" + r.id));
   };
 
   // INGREDIENTS FUNCTIONS

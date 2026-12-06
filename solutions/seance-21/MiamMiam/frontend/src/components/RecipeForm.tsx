@@ -13,11 +13,11 @@ import {
 import DeleteIcon from "@mui/icons-material/Delete";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import type { NewRecipe } from "../models/recipe";
+import type { NewRecipe, Recipe } from "../models/recipe";
 import { useRecipeDraft } from "../hooks/useRecipeDraft";
 
 interface RecipeFormProps {
-  onAdd: (recipe: NewRecipe) => number;
+  onAdd: (recipe: NewRecipe) => Promise<Recipe>;
 }
 
 export const RecipeForm = ({ onAdd }: RecipeFormProps) => {

@@ -1,42 +1,21 @@
-import { Link, useNavigate, useParams } from "react-router";
+import { Link } from "react-router";
 import { RecipeDetail } from "../components/RecipeDetail";
-import type { Recipe } from "../models/recipe";
-import { Button, Container, Typography } from "@mui/material";
-import { useEffect } from "react";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Container,
+  Typography,
+} from "@mui/material";
 import { Timer } from "../components/Timer";
+import { useRecipeDetails } from "../hooks/useRecipeDetails";
 
-interface RecipeDetailsPageProps {
-  recipes: Recipe[];
-  onDelete: (id: number) => void;
-}
+export const RecipeDetailsPage = () => {
+  const { recipe, loading, error, goBack, deleteRecipe } = useRecipeDetails();
 
-export const RecipeDetailsPage = ({
-  recipes,
-  onDelete,
-}: RecipeDetailsPageProps) => {
-  const { id } = useParams();
-  const recipeId = Number(id);
-  const recipe = recipes.find((r) => r.id === recipeId);
-
-  useEffect(() => {
-    document.title = recipe?.title
-      ? "Titre de la recette - " + recipe.title
-      : "Recette introuvable";
-    return () => {
-      document.title = "MiamMiam";
-    };
-  }, [recipe?.title]);
-
-  const navigate = useNavigate();
-
-  const goBack = () => {
-    navigate(-1);
-  };
-
-  const deleteRecipe = () => {
-    onDelete(recipeId);
-    navigate("/", { replace: true });
-  };
+  if (loading) return <CircularProgress />;
+  if (error)
+    return <Alert severity="error">Impossible de charger la recette</Alert>;
 
   if (!recipe) {
     return (

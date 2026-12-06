@@ -8,7 +8,7 @@ import { useRecipes } from "./hooks/useRecipes";
 import { useFavorites } from "./hooks/useFavorites";
 
 const App = () => {
-  const { recipes, addRecipe, deleteRecipe } = useRecipes();
+  const { recipes, loading, error, addRecipe, deleteRecipe } = useRecipes();
   const { favorites, toggleFavorite } = useFavorites();
 
   return (
@@ -22,6 +22,8 @@ const App = () => {
                 recipes={recipes}
                 favorites={favorites}
                 toggleFavorite={toggleFavorite}
+                loading={loading}
+                error={error}
               />
             }
           ></Route>

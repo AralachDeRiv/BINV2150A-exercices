@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Button, Chip, Container, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Button,
+  Chip,
+  CircularProgress,
+  Container,
+  Stack,
+  Typography,
+} from "@mui/material";
 import miamiam from "../assets/miammiam.png";
 import { CategoryFilter } from "../components/CategoryFilter";
 import { SearchBar } from "../components/SearchBar";
@@ -12,12 +20,16 @@ interface HomePageProps {
   recipes: Recipe[];
   favorites: number[];
   toggleFavorite: (id: number) => void;
+  error: string | null;
+  loading: boolean;
 }
 
 export const HomePage = ({
   recipes,
   favorites,
   toggleFavorite,
+  loading,
+  error,
 }: HomePageProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("search") ?? "");
@@ -26,7 +38,6 @@ export const HomePage = ({
   const [categoryId, setCategoryId] = useState<number | null>(
     Number(paramsCatId) || null,
   );
-
   const [onlyFavorite, setOnlyFavorite] = useState(false);
 
   // SEARCHBAR
@@ -59,6 +70,14 @@ export const HomePage = ({
     if (onlyFavorite && !favorites.some((f) => f === recipe.id)) return false;
     return true;
   });
+
+  if (loading) return <CircularProgress />;
+  if (error)
+    return (
+      <Alert severity="error">
+        Impossible de charger les recettes : {error}
+      </Alert>
+    );
 
   return (
     <>

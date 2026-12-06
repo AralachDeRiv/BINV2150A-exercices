@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router";
 import { RecipeForm } from "../components/RecipeForm";
-import type { NewRecipe } from "../models/recipe";
+import type { NewRecipe, Recipe } from "../models/recipe";
 import { Button } from "@mui/material";
 
 interface AddRecipePageProps {
-  addRecipe: (recipe: NewRecipe) => number;
+  addRecipe: (recipe: NewRecipe) => Promise<Recipe>;
 }
 
 export const AddRecipePage = ({ addRecipe }: AddRecipePageProps) => {
