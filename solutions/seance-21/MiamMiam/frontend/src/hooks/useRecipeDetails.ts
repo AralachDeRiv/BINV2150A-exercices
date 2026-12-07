@@ -34,9 +34,5 @@ export const useRecipeDetails = () => {
     navigate(-1);
   };
 
-  const deleteRecipe = () => {
-    // TODO
-  };
-
-  return { recipe, loading, error, goBack, deleteRecipe };
+  return { recipe, loading, error, goBack };
 };

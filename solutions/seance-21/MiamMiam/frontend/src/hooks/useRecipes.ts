@@ -25,7 +25,10 @@ export const useRecipes = () => {
   };
 
   const deleteRecipe = async (id: number) => {
-    return await removeRecipe(id);
+    return (
+      await removeRecipe(id),
+      setRecipes((prev) => prev.filter((r) => r.id !== id))
+    );
   };
 
   return {

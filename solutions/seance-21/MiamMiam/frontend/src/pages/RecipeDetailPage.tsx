@@ -10,8 +10,12 @@ import {
 import { Timer } from "../components/Timer";
 import { useRecipeDetails } from "../hooks/useRecipeDetails";
 
-export const RecipeDetailsPage = () => {
-  const { recipe, loading, error, goBack, deleteRecipe } = useRecipeDetails();
+interface RecipeDetailsPageProps {
+  deleteRecipe: (id: number) => Promise<void>;
+}
+
+export const RecipeDetailsPage = ({ deleteRecipe }: RecipeDetailsPageProps) => {
+  const { recipe, loading, error, goBack } = useRecipeDetails();
 
   if (loading) return <CircularProgress />;
   if (error)
@@ -44,7 +48,10 @@ export const RecipeDetailsPage = () => {
       </Button>
       <RecipeDetail {...recipe} />
       <Timer minutes={recipe.cookTime} />
-      <Button variant="contained" onClick={deleteRecipe}>
+      <Button
+        variant="contained"
+        onClick={() => (deleteRecipe(recipe.id), goBack())}
+      >
         Suprrimer
       </Button>
     </Container>

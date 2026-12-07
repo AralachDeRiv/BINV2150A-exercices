@@ -34,9 +34,7 @@ const App = () => {
 
           <Route
             path="/recipes/:id"
-            element={
-              <RecipeDetailsPage recipes={recipes} onDelete={deleteRecipe} />
-            }
+            element={<RecipeDetailsPage deleteRecipe={deleteRecipe} />}
           ></Route>
 
           <Route path="*" element={<NotFoundPage />}></Route>
